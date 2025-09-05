@@ -1,0 +1,70 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="logo">GitHub</span> Finder App</h1>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Search GitHub username" />
+        <div style="display:flex;gap:8px">
+          <button id="searchBtn">Search</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside>
+        <div class="card">
+          <div class="center profile">
+            <div class="avatar"><img id="avatarImg" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="avatar"></div>
+            <h2 id="name">—</h2>
+            <div class="muted" id="login">@—</div>
+            <p class="muted" id="bio">No profile loaded.</p>
+            <div class="stat-row">
+              <div class="stat"><div class="small">Repos</div><b id="repoCount">—</b></div>
+              <div class="stat"><div class="small">Followers</div><b id="followers">—</b></div>
+              <div class="stat"><div class="small">Following</div><b id="following">—</b></div>
+            </div>
+            <div style="margin-top:12px">
+              <a id="profileLink" href="#" target="_blank">Open on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="repos-header">
+            <strong>Repositories</strong>
+            <div class="controls">
+              <label class="small">Sort:</label>
+              <select id="sortSelect">
+                <option value="updated">Recently updated</option>
+                <option value="stars">Most stars</option>
+                <option value="name">Name</option>
+              </select>
+              <button id="loadMore" class="secondary">Load More</button>
+            </div>
+          </div>
+          <div id="repoList" class="repo-list"></div>
+          <div id="loading" class="center hidden">Loading…</div>
+          <div id="error" class="center hidden"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <h4>GitHub Finder App</h4>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
